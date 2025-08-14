@@ -1,0 +1,14 @@
+cmake_minimum_required(VERSION 3.10)
+project(meu_projeto_api_cpp)
+
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+
+# Inclua as pastas crow/include e asio/asio/include
+include_directories(${CMAKE_SOURCE_DIR}/crow/include)
+include_directories(${CMAKE_SOURCE_DIR}/asio/asio/include)
+
+add_executable(api main.cpp)
+
+# Linke bibliotecas necessárias (se for usar asio com SSL, etc)
+# Para simples HTTP Crow com Asio standalone, não precisa linkar libs extras.
